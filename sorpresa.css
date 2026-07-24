@@ -1,0 +1,351 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(180deg,#ffdbe8,#fff6f8);
+    position:relative;
+}
+
+/* CONTENEDOR */
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:#fff;
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.18);
+    position:relative;
+    z-index:10;
+    font-family: 'Dancing Script', cursive;
+}
+
+
+
+h1{
+    color:#b4144b;
+    font-size:55px;
+    margin-bottom:10px;
+    font-family:cursive;
+}
+
+.fecha{
+    color:#777;
+    margin-bottom:40px;
+    letter-spacing:2px;
+}
+
+/* ========================= */
+/* SOBRE ESTILO REALISTA */
+/* ========================= */
+
+.sobre{
+    width:240px;
+    height:160px;
+    margin:auto;
+    position:relative;
+    cursor:pointer;
+    transition:.4s;
+    perspective:1000px;
+}
+
+.sobre:hover{
+    transform:scale(1.05);
+}
+
+/* Base del sobre */
+
+.cuerpo{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#f9d6e2,#f4c0d1);
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,.08);
+    box-shadow:
+        0 12px 22px rgba(0,0,0,.15),
+        inset 0 -5px 8px rgba(0,0,0,.08);
+}
+
+/* Pliegue izquierdo */
+
+.cuerpo::before{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:0;
+    border-left:120px solid #efb5c8;
+    border-top:80px solid transparent;
+    border-bottom:80px solid transparent;
+}
+
+/* Pliegue derecho */
+
+.cuerpo::after{
+    content:"";
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:0;
+    height:0;
+    border-right:120px solid #f3bfd0;
+    border-top:80px solid transparent;
+    border-bottom:80px solid transparent;
+}
+
+/* Pliegue inferior */
+
+.sobre::before{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:120px solid transparent;
+    border-right:120px solid transparent;
+    border-bottom:85px solid #f9d3df;
+    z-index:4;
+}
+
+/* Solapa superior */
+
+.tapa{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:120px solid transparent;
+    border-right:120px solid transparent;
+    border-top:90px solid #ffe8ef;
+    transform-origin:top;
+    z-index:5;
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.08));
+}
+
+/* Sello */
+
+.corazon{
+    position:absolute;
+    left:50%;
+    top:55%;
+    transform:translate(-50%,-50%);
+    width:42px;
+    height:42px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    color:#e91e63;
+    z-index:10;
+    box-shadow:0 5px 12px rgba(0,0,0,.18);
+}
+
+.abrir{
+    margin-top:30px;
+    color:#888;
+    font-style:italic;
+}
+
+/* ========================= */
+/* CARTA */
+/* ========================= */
+
+.carta{
+    width:90%;
+    max-width:520px;
+    background:#fffdfd;
+    padding:35px;
+    border-radius:20px;
+    position:fixed;
+    left:50%;
+    top:55%;
+    transform:translate(-50%,-50%) scale(0);
+    transition:.5s;
+    box-shadow:0 15px 45px rgba(0,0,0,.25);
+    z-index:100;
+}
+
+.carta.mostrar{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.carta h2{
+    color:#b4144b;
+    margin-bottom:25px;
+    font-family:cursive;
+}
+
+.texto{
+    text-align:justify;
+    color:#444;
+    line-height:30px;
+    max-height:350px;
+    overflow-y:auto;
+    padding-right:8px;
+}
+
+.texto p{
+    margin-bottom:18px;
+}
+
+.carta h3{
+    margin-top:30px;
+    color:#b4144b;
+    font-family:cursive;
+}
+
+.cerrar{
+    position:absolute;
+    top:15px;
+    right:18px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:22px;
+}
+
+/* ========================= */
+/* CORAZONES */
+/* ========================= */
+
+.heart{
+    position:absolute;
+    color:#ff4f8b;
+    font-size:28px;
+    animation:caer linear infinite;
+    opacity:.7;
+}
+
+.heart:nth-child(1){
+    left:5%;
+    animation-duration:8s;
+    animation-delay:0s;
+}
+
+.heart:nth-child(2){
+    left:18%;
+    animation-duration:9s;
+    animation-delay:2s;
+}
+
+.heart:nth-child(3){
+    left:32%;
+    animation-duration:7s;
+    animation-delay:1s;
+}
+
+.heart:nth-child(4){
+    left:45%;
+    animation-duration:10s;
+    animation-delay:4s;
+}
+
+.heart:nth-child(5){
+    left:58%;
+    animation-duration:8s;
+    animation-delay:3s;
+}
+
+.heart:nth-child(6){
+    left:70%;
+    animation-duration:11s;
+    animation-delay:2s;
+}
+
+.heart:nth-child(7){
+    left:82%;
+    animation-duration:9s;
+    animation-delay:5s;
+}
+
+.heart:nth-child(8){
+    left:94%;
+    animation-duration:8s;
+    animation-delay:1s;
+}
+
+@keyframes caer{
+
+    0%{
+        transform:translateY(-120vh) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:600px){
+
+    .container{
+        padding:25px;
+    }
+
+    h1{
+        font-size:38px;
+    }
+
+    .sobre{
+        width:190px;
+        height:130px;
+    }
+
+    .cuerpo::before{
+        border-left:95px solid #efb5c8;
+        border-top:65px solid transparent;
+        border-bottom:65px solid transparent;
+    }
+
+    .cuerpo::after{
+        border-right:95px solid #f3bfd0;
+        border-top:65px solid transparent;
+        border-bottom:65px solid transparent;
+    }
+
+    .sobre::before{
+        border-left:95px solid transparent;
+        border-right:95px solid transparent;
+        border-bottom:65px solid #f9d3df;
+    }
+
+    .tapa{
+        border-left:95px solid transparent;
+        border-right:95px solid transparent;
+        border-top:70px solid #ffe8ef;
+    }
+
+    .corazon{
+        width:36px;
+        height:36px;
+        font-size:18px;
+    }
+
+}
